@@ -13,6 +13,12 @@ const ArticlesContainer = styled.div`
     flex-direction: column;
     gap: 30px;
     padding: 10px 10px 80px;
+    box-sizing: border-box;
+
+    @media (max-width: 768px) {
+        padding: 10px 16px 50px;
+        gap: 20px;
+    }
 `;
 
 const ArticleItem = styled(Link)`
@@ -36,6 +42,8 @@ const ArticleItem = styled(Link)`
     @media (max-width: 768px) {
         flex-direction: column;
         height: auto;
+        gap: 14px;
+        padding: 12px;
     }
 `;
 
@@ -44,12 +52,12 @@ const ArticleImageContainer = styled.div`
     height: 260px;
     flex-shrink: 0;
     border-radius: 15px;
-
     overflow: hidden;
 
     @media (max-width: 768px) {
         width: 100%;
-        height: 280px;
+        height: auto;
+        aspect-ratio: 16 / 9;
     }
 `;
 
@@ -69,19 +77,18 @@ const ArticleContent = styled.div`
     min-width: 0;
     overflow: hidden;
     gap: 20px;
+
+    @media (max-width: 768px) {
+        gap: 10px;
+    }
 `;
 
 const ArticleTitle = styled.h2`
     ${font(28, 34, 'Golos')};
     margin: 0;
 
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-
     @media (max-width: 768px) {
-        ${font(22, 28, 'Golos')};
+        ${font(20, 26, 'Golos')};
     }
 `;
 
@@ -99,6 +106,7 @@ const ArticleText = styled.p`
     @media (max-width: 768px) {
         ${font(16, 24, 'Raleway')};
         width: 100%;
+        -webkit-line-clamp: 4;
     }
 `;
 
