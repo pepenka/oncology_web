@@ -12,6 +12,7 @@ import {
     changeIsPhoneNecessary, changeIsPhoneWrong, changePhone, RootState
 } from "../../../services/store.ts";
 import {SignUpForVolunteer} from "../../../services/api.ts";
+import {formatPhone, isPhoneValid} from "../../../services/phone.ts";
 
 
 const SubmitWrapper = styled.div`
@@ -68,20 +69,9 @@ export function VolunteerForm() {
     }
 
     const handleChangePhone = (value: string) => {
-        const cleanedValue = value.replace(/\D/g, '');
-
-        let formattedValue = '';
-        if (cleanedValue.length > 0) {
-            formattedValue = '+7 (';
-            if (cleanedValue.length > 1) formattedValue += cleanedValue.substring(1, 4);
-            if (cleanedValue.length > 4) formattedValue += ') ' + cleanedValue.substring(4, 7);
-            if (cleanedValue.length > 7) formattedValue += '-' + cleanedValue.substring(7, 9);
-            if (cleanedValue.length > 9) formattedValue += '-' + cleanedValue.substring(9, 11);
-        }
-
-        const isValid = cleanedValue.length >= 11 || cleanedValue.length === 0;
-        dispatch(changePhone(formattedValue));
-        dispatch(changeIsPhoneWrong(!isValid));
+        const formatted = formatPhone(value);
+        dispatch(changePhone(formatted));
+        dispatch(changeIsPhoneWrong(!isPhoneValid(formatted)));
     }
 
     const handleSubmit = async () => {

@@ -71,8 +71,14 @@ export function NewsBlock() {
 
     useEffect(() => {
         (async () => {
-            const result: News[] = await GetNews(1, 5);
-            setNews(result);
+            try {
+                const result: News[] = await GetNews(1, 5);
+                if (Array.isArray(result) && result.length > 0) {
+                    setNews(result);
+                }
+            } catch (error) {
+                console.error("Ошибка загрузки новостей:", error);
+            }
         })();
     }, []);
 

@@ -1,4 +1,4 @@
-import {isLetterOrSpace} from "../../../services/commonHandlers.ts";
+import {isValidName} from "../../../services/commonHandlers.ts";
 import {TextInput} from "@gravity-ui/uikit";
 import {useDispatch, useSelector} from "react-redux";
 import {changeName, RootState} from "../../../services/store.ts";
@@ -7,14 +7,11 @@ export function NameInput() {
     const dispatch = useDispatch();
     const name = useSelector((state: RootState) => state.form.name);
 
-    const handleChangeName = (value: string, lastSymbol: string) => {
-        if (lastSymbol === ' ' && value[value.length - 2] === ' ') {
-            return;
+    const handleChangeName = (value: string) => {
+        const normalized = value.replace(/ {2,}/g, ' ');
+        if (isValidName(normalized)) {
+            dispatch(changeName(normalized));
         }
-        if (!isLetterOrSpace(lastSymbol) && value.length !== 0) {
-            return;
-        }
-        dispatch(changeName(value));
     }
 
     return (
@@ -23,12 +20,8 @@ export function NameInput() {
                    size={'xl'}
                    hasClear={true}
                    value={name}
-                   note={'*Только английские и русские буквы и пробел'}
-                   onChange={e => {
-                       handleChangeName(e.target.value, e.target.value[e.target.value.length - 1])
-                   }}
-                   onBlur={e => {
-                       handleChangeName(e.target.value, e.target.value[e.target.value.length - 1])
-                   }}/>
+                   note={'*Только русские и английские буквы, пробел и дефис'}
+                   onChange={e => handleChangeName(e.target.value)}
+                   onBlur={e => handleChangeName(e.target.value)}/>
     )
 }

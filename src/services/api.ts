@@ -7,6 +7,9 @@ async function SendGet<T extends Data>(endpoint: string): Promise<T> {
         const response = await fetch(`${url}/${endpoint}`, {
             method: 'GET'
         });
+        if (!response.ok) {
+            throw new Error(`GET ${endpoint}: ${response.status}`);
+        }
         return await response.json();
     } catch (error) {
         console.error(error);

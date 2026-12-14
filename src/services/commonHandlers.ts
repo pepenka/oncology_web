@@ -18,8 +18,8 @@ export const rutubeRedirect = () => {
     openInNewTab(rutubeLink);
 }
 
-export const isLetterOrSpace = (symbol: string) => {
-    return /^[A-Za-zА-Яа-я ]$/.test(symbol);
+export const isValidName = (value: string) => {
+    return /^[A-Za-zА-Яа-яЁё -]*$/.test(value);
 }
 
 export const isNumber = (symbol: string) => {

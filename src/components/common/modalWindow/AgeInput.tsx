@@ -1,4 +1,3 @@
-import {isNumber} from "../../../services/commonHandlers.ts";
 import {TextInput} from "@gravity-ui/uikit";
 import {useDispatch, useSelector} from "react-redux";
 import {changeAge, changeIsAgeWrong, RootState} from "../../../services/store.ts";
@@ -9,23 +8,12 @@ export function AgeInput() {
     const isAgeWrong = useSelector((state: RootState) => state.form.isAgeWrong);
 
     const handleChangeAge = (value: string) => {
-        if (!isNumber(value[value.length - 1]) && value.length !== 0) {
+        // пусто или целое число без ведущего нуля
+        if (!/^([1-9]\d{0,2})?$/.test(value) || Number(value) > 122) {
             return;
         }
-
-        if(value[0] === "0") {
-            value.replace("0", "");
-            return;
-        }
-
-        const age: number = parseInt(value);
-        console.log("age", age);
-        if (age >= 0 || isNaN(age)) {
-            age <= 122 || isNaN(age) ? dispatch(changeAge(value)) : undefined;
-            age < 18 ? dispatch(changeIsAgeWrong(true)) : dispatch(changeIsAgeWrong(false));
-            return;
-        }
-        dispatch(changeIsAgeWrong(true));
+        dispatch(changeAge(value));
+        dispatch(changeIsAgeWrong(value !== '' && Number(value) < 18));
     }
 
     return (

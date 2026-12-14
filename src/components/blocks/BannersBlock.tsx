@@ -38,9 +38,13 @@ export const BannersBlock = (): ReactNode => {
 
     useEffect(() => {
         (async () => {
-            const response: Banner[] = await GetBanners();
-            if (response && response.length >= 3) {  // минимум для loop
-                setBanners(response);
+            try {
+                const response: Banner[] = await GetBanners();
+                if (Array.isArray(response) && response.length >= 3) {  // минимум для loop
+                    setBanners(response);
+                }
+            } catch (error) {
+                console.error("Ошибка загрузки баннеров:", error);
             }
         })();
     }, []);
