@@ -13,7 +13,8 @@ const PageStack = styled.div`
     box-sizing: border-box;
 
     @media (max-width: 768px) {
-        gap: 36px;
+        gap: 32px;
+        padding: 0 16px;
     }
 `;
 
@@ -24,7 +25,7 @@ const CitySection = styled.section`
     min-width: 0;
 
     @media (max-width: 768px) {
-        gap: 20px;
+        gap: 18px;
     }
 `;
 
@@ -33,7 +34,7 @@ const CityTitle = styled.h2`
     margin: 0;
 
     @media (max-width: 768px) {
-        ${font(26, 32, 'Golos')};
+        ${font(24, 30, 'Golos')};
     }
 `;
 
@@ -44,7 +45,7 @@ const GeneralContacts = styled.div`
 
     @media (max-width: 768px) {
         flex-direction: column;
-        gap: 20px;
+        gap: 16px;
     }
 `;
 
@@ -64,7 +65,8 @@ const OfficesGrid = styled.div`
 const OfficeCard = styled.div`
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
+    min-width: 0;
 `;
 
 const CardTitle = styled.h3`
@@ -72,7 +74,7 @@ const CardTitle = styled.h3`
     margin: 0;
 
     @media (max-width: 768px) {
-        ${font(22, 28, 'Golos')};
+        ${font(22, 27, 'Golos')};
     }
 `;
 
@@ -129,6 +131,10 @@ const MapWrapper = styled.div`
     min-width: 0;
     border-radius: 16px;
     overflow: hidden;
+
+    @media (max-width: 768px) {
+        border-radius: 12px;
+    }
 `;
 
 // ── Component ─────────────────────────────────────────────────────────────────
