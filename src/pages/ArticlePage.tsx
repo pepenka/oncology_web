@@ -31,7 +31,7 @@ const ArticleContainer = styled.article`
 const BackLink = styled(Link)`
     ${font(18, 24, 'Raleway')};
     align-self: flex-start;
-    margin-left: 11%;
+    margin-left: 5%;
     color: inherit;
     text-decoration: none;
 
@@ -45,7 +45,7 @@ const BackLink = styled(Link)`
 `;
 
 const ArticleIntro = styled.div`
-    width: 78%;
+    width: 90%;
     display: grid;
     grid-template-columns: 1fr 300px;
     align-items: center;
@@ -108,7 +108,7 @@ const Image = styled.img`
 
 const Text = styled.p`
     ${font(20, 30, 'Raleway')};
-    width: 78%;
+    width: 90%;
     text-align: left;
     white-space: pre-line;
     margin: 0;
