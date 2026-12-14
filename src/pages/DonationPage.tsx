@@ -9,6 +9,11 @@ const PageWrapper = styled.div`
     max-width: 1100px;
     margin: 0 auto;
     padding-top: 40px;
+    box-sizing: border-box;
+
+    @media (max-width: 768px) {
+        padding: 20px 16px 0;
+    }
 `;
 
 export function DonationPage() {

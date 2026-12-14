@@ -128,6 +128,7 @@ const ScrollButton = styled.button`
 
     @media (max-width: 768px) {
         ${font(18, null, 'Golos')};
+        align-self: center;
     }
 `;
 
