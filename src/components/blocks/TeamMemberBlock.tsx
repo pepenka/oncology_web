@@ -20,31 +20,65 @@ const MemberArticle = styled.article<{
     background-color: ${({$bgColor}) => $bgColor || 'transparent'};
 
     @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 20px;
+
         padding: ${({$bgColor}) => ($bgColor ? '30px 20px' : '0 20px')};
-        border-radius: 40px;
+        border-radius: 24px;
     }
 `;
 
 const ContentContainer = styled.div`
     flex: 1;
+    min-width: 0;
 
     display: flex;
     align-items: center;
 
     transform: translateY(-4px);
+
+    @media (max-width: 768px) {
+        width: 100%;
+        flex: none;
+        order: 2;
+        transform: none;
+    }
 `;
 
 const Name = styled.h2`
     ${font(40, 48, 'Golos')};
-
     text-align: center;
+
+    @media (max-width: 768px) {
+        ${font(26, 32, 'Golos')};
+        margin: 0;
+    }
 `;
 
 const Description = styled.p`
     ${font(20, 30, 'Raleway')};
     flex: 1;
+    white-space: pre-line;
 
-  white-space: pre-line;
+    @media (max-width: 768px) {
+        width: 100%;
+        flex: none;
+        ${font(16, 24, 'Raleway')};
+        margin: 0;
+    }
+`;
+
+const Role = styled.strong`
+    display: block;
+    margin-bottom: 12px;
+    ${font(20, 30, 'Golos')};
+
+    @media (max-width: 768px) {
+        ${font(17, 24, 'Golos')};
+        margin-bottom: 8px;
+    }
 `;
 
 const LeftSide = styled.div`
@@ -57,6 +91,12 @@ const LeftSide = styled.div`
     gap: 25px;
 
     flex-shrink: 0;
+
+    @media (max-width: 768px) {
+        width: 100%;
+        gap: 12px;
+        order: 1;
+    }
 `;
 
 const ImageContainer = styled.div`
@@ -64,7 +104,6 @@ const ImageContainer = styled.div`
     height: 260px;
 
     border-radius: 50%;
-
     overflow: hidden;
 
     display: flex;
@@ -72,6 +111,25 @@ const ImageContainer = styled.div`
     align-items: center;
 
     flex-shrink: 0;
+
+    @media (max-width: 768px) {
+        width: 190px;
+        height: 190px;
+    }
+`;
+
+const PhotoPlaceholder = styled.div`
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #e5e5e5;
+    color: #777;
+
+    ${font(20, 24, 'Golos')};
 `;
 
 const Image = styled.img<{
@@ -84,17 +142,11 @@ const Image = styled.img<{
     object-position: ${({ $position }) => $position || 'center'};
 `;
 
-const Role = styled.strong`
-    display: block;
-    margin-bottom: 12px;
-    ${font(20, 30, 'Golos')};   /* Golos у вас жирный */
-`;
-
 interface TeamMemberBlockProps {
     name: string;
     role?: string; 
     description: string;
-    photo: string;
+    photo?: string;
 
     isReversed?: boolean;
     bgColor?: string;
@@ -127,12 +179,18 @@ return (
 
                 <LeftSide>
                     <ImageContainer>
-                        <Image
-                            src={photo}
-                            alt={name}
-                            $position={imagePosition}
-                            style={imgWidth ? { width: `${imgWidth}%` } : {}}
-                        />
+                        {photo ? (
+                            <Image
+                                src={photo}
+                                alt={name}
+                                $position={imagePosition}
+                                style={imgWidth ? { width: `${imgWidth}%` } : {}}
+                            />
+                        ) : (
+                            <PhotoPlaceholder>
+                                Фото
+                            </PhotoPlaceholder>
+                        )}
                     </ImageContainer>
 
                     <Name>{name}</Name>
@@ -142,12 +200,18 @@ return (
             <>
                 <LeftSide>
                     <ImageContainer>
-                        <Image
-                            src={photo}
-                            alt={name}
-                            $position={imagePosition}
-                            style={imgWidth ? { width: `${imgWidth}%` } : {}}
-                        />
+                        {photo ? (
+                            <Image
+                                src={photo}
+                                alt={name}
+                                $position={imagePosition}
+                                style={imgWidth ? { width: `${imgWidth}%` } : {}}
+                            />
+                        ) : (
+                            <PhotoPlaceholder>
+                                Фото
+                            </PhotoPlaceholder>
+                        )}
                     </ImageContainer>
 
                     <Name>{name}</Name>
