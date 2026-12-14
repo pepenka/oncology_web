@@ -9,6 +9,16 @@ const PageWrapper = styled.div`
     max-width: 1100px;
     margin: 0 auto;
     padding: 20px 0 0;
+
+    @media (max-width: 768px) {
+        padding: 20px 20px 0;
+        box-sizing: border-box;
+    }
+
+    @media (max-width: 480px) {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
 `;
 
 const Hero = styled.section`
@@ -20,7 +30,7 @@ const Hero = styled.section`
 
     @media (max-width: 768px) {
         grid-template-columns: 1fr;
-        gap: 25px;
+        gap: 20px;
         margin-bottom: 45px;
     }
 `;
@@ -29,6 +39,10 @@ const HeroContent = styled.div`
     display: flex;
     flex-direction: column;
     gap: 20px;
+
+    @media (max-width: 768px) {
+        display: contents;
+    }
 `;
 
 const PageTitle = styled.h1`
@@ -69,7 +83,8 @@ const HeroImage = styled.img`
     border-radius: 24px;
 
     @media (max-width: 768px) {
-        height: 300px;
+        height: 240px;
+        order: 2;
     }
 `;
 
