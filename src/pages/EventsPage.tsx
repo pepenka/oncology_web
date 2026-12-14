@@ -14,6 +14,12 @@ const EventsContainer = styled.div`
     flex-direction: column;
     gap: 30px;
     padding: 10px;
+    box-sizing: border-box;
+
+    @media (max-width: 768px) {
+        padding: 10px 16px;
+        gap: 20px;
+    }
 `;
 
 const EventItem = styled.article`
@@ -32,12 +38,27 @@ const EventItem = styled.article`
     &:hover {
         cursor: pointer;
     }
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        height: auto;
+        gap: 15px;
+        padding: 12px;
+    }
 `;
 
 const EventImageContainer = styled.div`
     width: 260px;
     height: 260px;
     border-radius: 15px;
+    flex-shrink: 0;
+    overflow: hidden;
+
+    @media (max-width: 768px) {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
 `;
 
 const EventImage = styled.img`
@@ -53,11 +74,21 @@ const EventContent = styled.div`
     flex-direction: column;
     flex: 1;
     gap: 20px;
+    min-width: 0;
+
+    @media (max-width: 768px) {
+        gap: 10px;
+    }
 `;
 
 const EventDate = styled.span`
     ${font(20, 20, 'Raleway')};
     color: rgba(7, 105, 116, 0.8);
+
+    @media (max-width: 768px) {
+        font-size: 15px;
+        line-height: 20px;
+    }
 `;
 
 const EventText = styled.p`
@@ -70,6 +101,13 @@ const EventText = styled.p`
     -webkit-line-clamp: 5;
     -webkit-box-orient: vertical;
     overflow: hidden;
+
+    @media (max-width: 768px) {
+        width: 100%;
+        font-size: 16px;
+        line-height: 24px;
+        -webkit-line-clamp: 4;
+    }
 `;
 
 const defaultEvents: Event[] = [

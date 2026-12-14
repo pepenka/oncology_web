@@ -48,6 +48,9 @@ export const ArticleHeader = styled.h2`
 
     @media (max-width: 768px) {
         ${font(32, null, 'Golos')};
+        margin-left: 16px;
+        margin-right: 16px;
+        text-align: center;
     }
 `;
 
